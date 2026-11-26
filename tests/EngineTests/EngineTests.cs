@@ -8,7 +8,9 @@ class T {
   static bool Has(string dir, string f){ return dir.Length > 0 && File.Exists(Path.Combine(dir, f)); }
   static void Skip(string what){ skips++; Console.WriteLine("SKIP: " + what + " not in fixtures folder"); }
   static void Check(bool c, string name){ if(c){passes++;} else {fails++; Console.WriteLine("FAIL: "+name);} }
-  static string Win10Inf(string extraModels, bool withAsus) {
+  // Synthetic INF text with LF line endings, whatever line endings this source file was checked out with.
+  static string Win10Inf(string extraModels, bool withAsus) { return Win10InfRaw(extraModels, withAsus).Replace("\r\n", "\n"); }
+  static string Win10InfRaw(string extraModels, bool withAsus) {
     return @"; synthetic mtkwl6ex-like INF
 [Version]
 Signature   = ""$Windows NT$""
