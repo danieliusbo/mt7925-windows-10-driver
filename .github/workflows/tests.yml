@@ -1,0 +1,19 @@
+name: Tests
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Engine unit tests (C# 5, warnings as errors)
+        run: dotnet run --project tests/EngineTests
+      - name: Installer and Plan B scenarios (mocked Windows)
+        shell: pwsh
+        run: ./tests/run-all.ps1

@@ -1,0 +1,17 @@
+# MediaTek / ASUS driver files are proprietary: never commit them
+*.cab
+*.sys
+*.dll
+*.dat
+*.cat
+installer/driver/*.inf
+fixtures/
+# runtime output
+*.log
+MT7925-Report-*.txt
+tests/run_*/
+tests/EngineTests/bin/
+tests/EngineTests/obj/
+# macOS
+.DS_Store
+._*

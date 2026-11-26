@@ -1,0 +1,54 @@
+name: Compatibility report
+description: Tell us whether the installer worked on your MT7925 board or laptop
+title: "[Report] <board or laptop model> - <worked / did not work>"
+labels: ["compatibility"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks! Reports from other MT7925 machines help everyone.
+        **Privacy:** remove your Wi-Fi MAC address and network names (SSIDs) from any log you paste.
+  - type: input
+    id: model
+    attributes:
+      label: Motherboard or laptop model
+      placeholder: ASUS TUF GAMING B850-PLUS WIFI
+    validations:
+      required: true
+  - type: input
+    id: hwid
+    attributes:
+      label: Card Hardware ID
+      description: Device Manager > the card > Properties > Details > Hardware Ids (first line)
+      placeholder: PCI\VEN_14C3&DEV_7925&SUBSYS_60001A3B&REV_00
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version and build
+      placeholder: Windows 10 Pro 22H2, 19045.3803
+    validations:
+      required: true
+  - type: input
+    id: driver
+    attributes:
+      label: MediaTek driver version used
+      placeholder: 3.6.0.1441
+  - type: dropdown
+    id: result
+    attributes:
+      label: Result
+      options:
+        - Works with the main installer
+        - Works with Plan B
+        - Installed, but no Wi-Fi / unstable
+        - Did not install
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log / report (optional)
+      description: Install-MT7925-*.log, PlanB-*.log or MT7925-Report-*.txt (from C:\ProgramData\MT7925-WiFi or the script folder)
+      render: text

@@ -1,0 +1,12 @@
+Put MediaTek's Windows 10 Wi-Fi driver (.cab) in this folder.
+
+It is not included because it is MediaTek's proprietary driver. Get it for free
+from Microsoft Update Catalog:
+
+  1. Open https://www.catalog.update.microsoft.com/Search.aspx?q=VEN_14C3%26DEV_7925
+  2. Pick "MediaTek, Inc. Net Driver Update (3.6.0.1441)" whose Products column
+     says "Windows 10" (NOT a "Windows 11" row). Click Download > the .cab link.
+  3. Copy the .cab here. No need to unpack it.
+
+Tested file: 846520b7-01fc-40ee-a963-fc1393d5b6a4_368de85a98a313d81ebc8f3bb48b5d3d99afb92b.cab
+  12,000,421 bytes, SHA-256 a4160e011b361776cc57c7bfc4a2a0de6a1910be8cd64049938ab850ae2c9d1c
