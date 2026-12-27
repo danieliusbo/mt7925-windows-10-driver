@@ -40,7 +40,7 @@ if (-not $isAdmin) { Say 'Run as Administrator (double-click Fix-MT7925-WiFi.bat
 # ---------------------------------------------------------------------------
 function Get-Card {
     Get-PnpDevice -PresentOnly -ErrorAction SilentlyContinue |
-        Where-Object { $_.InstanceId -like 'PCI\VEN_14C3&DEV_7925*' } | Select-Object -First 1
+        Where-Object { $_.InstanceId -match '^PCI\\VEN_14C3&DEV_(7925|0717)'  } | Select-Object -First 1
 }
 function P($id, $k) { (Get-PnpDeviceProperty -InstanceId $id -KeyName $k -ErrorAction SilentlyContinue).Data }
 function Get-WifiAdapter($card) {
