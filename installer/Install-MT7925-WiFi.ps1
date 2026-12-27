@@ -89,7 +89,7 @@ function Get-Prop($id, $key) {
 }
 function Get-Mt7925 {
     $d = Get-PnpDevice -PresentOnly -ErrorAction SilentlyContinue |
-         Where-Object { $_.InstanceId -like 'PCI\VEN_14C3&DEV_7925*' } | Select-Object -First 1
+         Where-Object { $_.InstanceId -match '^PCI\\VEN_14C3&DEV_(7925|0717)'  } | Select-Object -First 1
     if (-not $d) { return $null }
     [pscustomobject]@{
         InstanceId  = $d.InstanceId

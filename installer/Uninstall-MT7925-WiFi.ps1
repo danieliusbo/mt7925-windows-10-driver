@@ -18,13 +18,13 @@ if (-not $isAdmin) { Log 'Run as Administrator (double-click Uninstall-MT7925-Wi
 
 $targets = New-Object System.Collections.Generic.List[string]
 $d = Get-PnpDevice -PresentOnly -ErrorAction SilentlyContinue |
-     Where-Object { $_.InstanceId -like 'PCI\VEN_14C3&DEV_7925*' } | Select-Object -First 1
+     Where-Object { $_.InstanceId -match '^PCI\\VEN_14C3&DEV_(7925|0717)'  } | Select-Object -First 1
 if ($d) {
     $inf = (Get-PnpDeviceProperty -InstanceId $d.InstanceId -KeyName 'DEVPKEY_Device_DriverInfPath' -ErrorAction SilentlyContinue).Data
     Log "Card: $($d.FriendlyName)  Status: $($d.Status)  Driver: $inf"
     if ($inf -match '^oem\d+\.inf$') { $targets.Add($inf) }
     elseif ($inf) { Log "The card uses an in-box driver ($inf); nothing of ours to remove." Yellow }
-} else { Log 'No MT7925 card found.' Yellow }
+} else { Log 'No MediaTek DEV_7925/DEV_0717 card found.' Yellow }
 
 if ($AllMediaTek) {
     Get-WindowsDriver -Online | Where-Object {
